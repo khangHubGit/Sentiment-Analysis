@@ -1,0 +1,9 @@
+# Classical models only (TF-IDF + LogReg / LinearSVC): fits a 512 MB free instance.
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+pydantic==2.*
+numpy==2.*
+scikit-learn==1.8.0
+joblib==1.4.*
+pyvi==0.1.1
+huggingface_hub==0.*

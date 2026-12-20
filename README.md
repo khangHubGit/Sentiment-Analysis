@@ -11,18 +11,18 @@ a model registry with promote and rollback, a feedback review queue, user manage
 | Part | Where | Stack |
 |---|---|---|
 | `web/` | Vercel (Hobby) | Next.js 16, React 19, Tailwind v4, Supabase SSR |
-| `service/` | Hugging Face Spaces (CPU Basic) | FastAPI, PyTorch, transformers, scikit-learn |
+| `service/` | Render (Free) | FastAPI, scikit-learn, pyvi (PhoBERT path: PyTorch, transformers) |
 | `supabase/` | Supabase (Free) | Postgres, Auth, RLS, SQL functions, pg_cron |
 
-Model weights live in the Hugging Face model repo and load on first use. Nothing here needs a paid tier.
+Model weights live in the Hugging Face model repo and load on first use. Nothing here needs a paid tier. PhoBERT needs about 1.5 GB of memory, more than free hosts give, so the free deployment serves the 1 MB TF-IDF models and PhoBERT waits in the registry.
 
 ## Honest numbers
 
 | Model | Accuracy | Macro-F1 | Neutral F1 |
 |---|---|---|---|
-| PhoBERT (original data) — production | 90.8% | 0.664 | 0.31 |
-| TF-IDF + Logistic Regression — shadow | 89.5% | 0.607 | — |
-| TF-IDF + LinearSVC — staging | 89.5% | 0.597 | — |
+| TF-IDF + Logistic Regression — production | 89.5% | 0.607 | 0.21 |
+| TF-IDF + LinearSVC — shadow | 89.5% | 0.597 | 0.18 |
+| PhoBERT (original data) — needs a paid host | 90.8% | 0.664 | 0.31 |
 | PhoBERT (balanced data) — archived | 91.7%* | 0.917* | 0.90* |
 
 \* Inflated by leakage: the data was augmented before the train/test split. Kept for the record, never promoted.

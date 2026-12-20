@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ subsets: ["latin", "vietnamese"], display: "swap",
 
 export const metadata: Metadata = {
   title: { default: "Sentiment Analysis Platform", template: "%s · Sentiment Analysis Platform" },
-  description: "Sentiment analysis for Vietnamese e-commerce reviews, powered by a fine-tuned PhoBERT model.",
+  description: "Sentiment analysis for Vietnamese e-commerce reviews, built on graduation-thesis models trained on 143,040 Tiki reviews.",
   icons: { icon: { url: "/portrait-icon.png", type: "image/png" } },
 };
 

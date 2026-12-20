@@ -85,9 +85,9 @@ export default async function Landing() {
             </div>
             <div className="grid content-start gap-4 sm:grid-cols-3">
               {[
-                [L.honestAcc, "90.8%"],
-                [L.honestF1, "0.66"],
-                [L.honestNeu, "0.31"],
+                [L.honestAcc, "89.5%"],
+                [L.honestF1, "0.61"],
+                [L.honestNeu, "0.21"],
               ].map(([k, v], i) => (
                 <div key={k} className={`card p-5 ${i === 2 ? "border-[#c99a5b] bg-bronze-tint" : ""}`}>
                   <div className="text-[0.8rem] text-muted">{k}</div>

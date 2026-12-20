@@ -7,12 +7,13 @@ import { setModelStatus } from "../actions";
 type MV = {
   id: string; display_name: string; family: string; training_data: string; status: string; ref_accuracy: number | null;
   ref_macro_f1: number | null; ref_f1: Record<string, number> | null; ref_label_dist: Record<"neg" | "neu" | "pos", number>;
-  size_mb: number | null; notes: string | null; promoted_at: string | null;
+  size_mb: number | null; notes: string | null; promoted_at: string | null; servable: boolean;
 };
 const ORDER = ["production", "shadow", "staging", "archived"];
 
 export default async function Models() {
-  const { t } = await getDict();
+  const { t, lang } = await getDict();
+  const notDeployed = lang === "vi" ? "Chưa triển khai" : "Not deployed";
   const sb = await supabaseServer();
   const { data } = await sb.from("model_versions").select("*");
   const models = ((data ?? []) as MV[]).sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
@@ -40,14 +41,15 @@ export default async function Models() {
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-[0.75rem] font-medium">
                     <span className="h-2 w-2 rounded-full" style={{ background: statusColor[m.status] }} />{statusText[m.status]}
                   </span>
+                  {!m.servable && <span className="rounded-full bg-paper-subtle px-2.5 py-0.5 text-[0.75rem] text-muted">{notDeployed}</span>}
                 </div>
                 <p className="mt-1 font-mono text-[0.78rem] text-subtle">{m.id} · {m.family} · {m.size_mb ? `${m.size_mb} MB` : ""}</p>
                 <p className="mt-2 text-[0.88rem] text-muted">{m.training_data}</p>
                 {m.notes && <p className={`mt-3 max-w-[70ch] text-[0.86rem] ${m.id === "phobert-bal-v1" ? "note-box" : "text-ink-soft"}`}>{m.notes}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap gap-2 md:justify-end">
-                {m.status !== "production" && m.id !== "phobert-bal-v1" && <Btn id={m.id} status="production" label={m.status === "archived" ? t.admin.rollback : t.admin.promote} kind="primary" />}
-                {m.status === "staging" && <Btn id={m.id} status="shadow" label={t.admin.makeShadow} />}
+                {m.servable && m.status !== "production" && <Btn id={m.id} status="production" label={m.status === "archived" ? t.admin.rollback : t.admin.promote} kind="primary" />}
+                {m.servable && m.status === "staging" && <Btn id={m.id} status="shadow" label={t.admin.makeShadow} />}
                 {m.status === "shadow" && <Btn id={m.id} status="staging" label={t.admin.toStaging} />}
                 {(m.status === "staging" || m.status === "shadow") && <Btn id={m.id} status="archived" label={t.admin.archive} />}
               </div>

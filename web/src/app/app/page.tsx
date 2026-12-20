@@ -11,6 +11,7 @@ export default async function Overview() {
   const { t, lang } = await getDict();
   const sb = await supabaseServer();
   const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  const { data: prodModel } = await sb.from("model_versions").select("display_name").eq("status", "production").maybeSingle();
   const [{ data: recent }, { data: month }] = await Promise.all([
     sb.from("analyses").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(6),
     sb.from("analyses").select("n_neg,n_neu,n_pos").eq("user_id", user.id).gte("created_at", since),
@@ -30,7 +31,7 @@ export default async function Overview() {
         <Link href="/app/analyze" className="card group p-5 hover:border-line-strong">
           <p className="eyebrow">1×</p>
           <p className="mt-2 font-editorial text-[1.25rem] group-hover:text-bronze">{t.app.startSingle} →</p>
-          <p className="mt-1 text-[0.85rem] text-muted">PhoBERT</p>
+          <p className="mt-1 text-[0.85rem] text-muted">{prodModel?.display_name ?? "—"}</p>
         </Link>
         <div className="card p-5">
           <p className="text-[0.8rem] text-muted">{t.app.last30}</p>

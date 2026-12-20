@@ -1,11 +1,9 @@
-name: Deploy model service
+name: Deploy PhoBERT service to Hugging Face (needs PRO)
 
+# Manual only: Hugging Face Docker Spaces now need a PRO plan. The free service runs on Render (render.yaml).
 # Uploads service/ to the Hugging Face Space and sets its SERVICE_KEY secret.
 # Needs repo secrets HF_TOKEN (write), MODEL_SERVICE_KEY and variable HF_SPACE (e.g. user/sentiment-analysis-api).
 on:
-  push:
-    branches: [main]
-    paths: ["service/**"]
   workflow_dispatch:
 
 jobs:
