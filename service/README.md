@@ -23,9 +23,11 @@ Weights download from the Hugging Face repo in `HF_MODEL_REPO` on first use.
 
 ## Deploy (free)
 
-1. Create a **Docker** Space on Hugging Face, hardware **CPU basic** (free).
-2. Push this `service/` folder to the Space repo.
-3. In the Space settings add the secret `SERVICE_KEY` (any long random string). Put the same value in the web app's `MODEL_SERVICE_KEY`.
+1. On Vercel, **Add New → Project**, import this repo, set **Root Directory** to `service`. Vercel finds the FastAPI app in `app/main.py` and installs `requirements.txt` (the classical models only).
+2. Add the environment variable `SERVICE_KEY` (any long random string). Put the same value in the web app's `MODEL_SERVICE_KEY`.
+3. Model files download from the Hugging Face model repo into `/tmp` on the first request.
+
+PhoBERT needs about 1.5 GB of memory: run the `Dockerfile` (which installs `requirements-phobert.txt`) on a host that has it.
 
 ## Run locally
 

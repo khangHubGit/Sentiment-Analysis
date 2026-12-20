@@ -57,10 +57,10 @@ def _csv(name: str, default: str) -> tuple[str, ...]:
 
 @dataclass(frozen=True)
 class Settings:
-    artifacts_dir: Path = field(default_factory=lambda: Path(os.getenv("ARTIFACTS_DIR", "/data/artifacts")).resolve())
+    artifacts_dir: Path = field(default_factory=lambda: Path(os.getenv("ARTIFACTS_DIR", "/tmp/artifacts" if os.getenv("VERCEL") else "/data/artifacts")).resolve())
     hf_repo: str = os.getenv("HF_MODEL_REPO", "bentheStain/tiki-sentiment-models")
     service_key: str = os.getenv("SERVICE_KEY", "")
-    preload: tuple[str, ...] = _csv("PRELOAD_MODELS", "phobert-imb-v1,logreg-imb-v1")
+    preload: tuple[str, ...] = _csv("PRELOAD_MODELS", "logreg-imb-v1,linearsvc-imb-v1")
     max_texts: int = int(os.getenv("MAX_TEXTS_PER_CALL", "100"))
     max_chars: int = int(os.getenv("MAX_CHARS_PER_TEXT", "1000"))
     max_len: int = int(os.getenv("TRANSFORMER_MAX_LEN", "128"))

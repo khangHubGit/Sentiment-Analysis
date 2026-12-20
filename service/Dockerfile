@@ -8,8 +8,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 
 RUN useradd -m -u 1000 user
 WORKDIR /home/user/service
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-phobert.txt .
+RUN pip install --no-cache-dir -r requirements-phobert.txt
 COPY app ./app
 USER user
 EXPOSE 7860

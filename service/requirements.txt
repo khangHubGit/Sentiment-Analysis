@@ -1,4 +1,4 @@
---extra-index-url https://download.pytorch.org/whl/cpu
+# Classical models only (TF-IDF + LogReg / LinearSVC): small enough for a Vercel function or a 512 MB instance.
 fastapi==0.115.*
 uvicorn[standard]==0.32.*
 pydantic==2.*
@@ -7,6 +7,3 @@ scikit-learn==1.8.0
 joblib==1.4.*
 pyvi==0.1.1
 huggingface_hub==0.*
-torch==2.6.*
-transformers==4.50.*
-sentencepiece==0.2.*

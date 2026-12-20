@@ -8,13 +8,14 @@ About 15 minutes, once. After that every push to `main` deploys itself.
 3. **Account → Access Tokens**: create a token.
 4. **Authentication → URL Configuration**: set Site URL to your Vercel URL and add `https://<your-vercel-url>/auth/callback` to Redirect URLs.
 
-## 2. Render (model service)
-1. Sign up at render.com with GitHub (no card).
-2. **New → Blueprint**, pick this repo. Render reads `render.yaml` and creates `sentiment-analysis-api` on the free plan.
-3. When it asks for `SERVICE_KEY`, paste the same random string you use for `MODEL_SERVICE_KEY` below.
-4. Its URL will look like `https://sentiment-analysis-api.onrender.com`. Open `/health` to check it.
+## 2. Vercel (model service)
+Reuse the project of the old API (`tiki-sentiment-api`) or create a new one. Either way it runs on the free Hobby plan.
+1. Point the project at this repo (**Settings → Git**), or **Add New → Project** and import it.
+2. **Settings → Build and Deployment → Root Directory**: `service`.
+3. **Environment Variables**: `SERVICE_KEY` = the same random string as `MODEL_SERVICE_KEY` below.
+4. Deploy, then open `https://<that project>.vercel.app/health`.
 
-The free service serves the TF-IDF models. PhoBERT needs about 1.5 GB of memory, which no free host gives; it stays in the registry as "Not deployed".
+This serves the TF-IDF models. PhoBERT needs about 1.5 GB of memory, which no free host gives; it stays in the registry as "Not deployed".
 
 ## 3. GitHub (this repo → Settings → Secrets and variables → Actions)
 | Kind | Name | Value |
@@ -27,11 +28,12 @@ The free service serves the TF-IDF models. PhoBERT needs about 1.5 GB of memory,
 Then **Actions → Deploy database → Run workflow**.
 
 ## 4. Vercel (website)
-1. **Add New → Project**, import this repo, set **Root Directory** to `web`.
-2. Environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (step 1.2), `MODEL_SERVICE_URL` (step 2.4), `MODEL_SERVICE_KEY` (same value as in GitHub), `NEXT_PUBLIC_SITE_URL` (your Vercel URL).
+Reuse the old demo project (`tiki-sentiment-intelligence`) or create a new one.
+1. Point it at this repo and set **Root Directory** to `web`.
+2. Environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (step 1.2), `MODEL_SERVICE_URL` (the URL from step 2.4), `MODEL_SERVICE_KEY` (same value as in GitHub), `NEXT_PUBLIC_SITE_URL` (your Vercel URL).
 3. Deploy, then sign up first: the first account becomes the admin.
 
 ## Free-tier notes
 - Supabase pauses a free project after 7 days without traffic; open the dashboard to resume it.
-- The Render service sleeps after 15 idle minutes; the first request after that takes up to a minute.
+- The model service downloads its 2 MB of model files on a cold start, so the first request after a quiet spell takes a few seconds.
 - Usage is capped at 2,000 reviews per user per day and 20,000 in total (change in `app_settings`).

@@ -11,7 +11,7 @@ a model registry with promote and rollback, a feedback review queue, user manage
 | Part | Where | Stack |
 |---|---|---|
 | `web/` | Vercel (Hobby) | Next.js 16, React 19, Tailwind v4, Supabase SSR |
-| `service/` | Render (Free) | FastAPI, scikit-learn, pyvi (PhoBERT path: PyTorch, transformers) |
+| `service/` | Vercel (Hobby, Python) | FastAPI, scikit-learn, pyvi (PhoBERT path: PyTorch, transformers) |
 | `supabase/` | Supabase (Free) | Postgres, Auth, RLS, SQL functions, pg_cron |
 
 Model weights live in the Hugging Face model repo and load on first use. Nothing here needs a paid tier. PhoBERT needs about 1.5 GB of memory, more than free hosts give, so the free deployment serves the 1 MB TF-IDF models and PhoBERT waits in the registry.
