@@ -22,7 +22,7 @@ export function ForgotForm() {
     setBusy(true);
     setMsg(null);
     const { error } = await supabaseBrowser().auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset`,
+      redirectTo: `${window.location.origin}/auth/callback`,
     });
     setBusy(false);
     setMsg(error ? { kind: "error", text: error.message } : { kind: "info", text: t.auth.linkSent });
