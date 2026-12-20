@@ -1,1 +1,1 @@
-{ "$schema": "https://openapi.vercel.sh/vercel.json", "fluid": true }
+{ "$schema": "https://openapi.vercel.sh/vercel.json", "fluid": true, "regions": ["dub1"] }
