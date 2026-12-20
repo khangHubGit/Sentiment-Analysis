@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "./supabase/server";
 
@@ -12,13 +13,16 @@ export type Profile = {
   created_at: string;
 };
 
-export async function getProfile(): Promise<Profile | null> {
+/** Cached per request, so the layout and the page share one lookup. */
+export const getProfile = cache(async (): Promise<Profile | null> => {
   const sb = await supabaseServer();
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return null;
-  const { data } = await sb.from("profiles").select("*").eq("id", user.id).single();
+  // getClaims verifies the session token locally (no round trip to Supabase Auth).
+  const { data: auth } = await sb.auth.getClaims();
+  const userId = auth?.claims?.sub;
+  if (!userId) return null;
+  const { data } = await sb.from("profiles").select("*").eq("id", userId).single();
   return (data as Profile) ?? null;
-}
+});
 
 /** For pages: send visitors to sign in, suspended accounts to the notice. */
 export async function requireUser(): Promise<Profile> {

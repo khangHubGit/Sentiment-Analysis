@@ -15,7 +15,9 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  const { data: { user } } = await supabase.auth.getUser();
+  // getClaims checks the signed token locally instead of asking Supabase Auth on every page view.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims;
   const path = request.nextUrl.pathname;
   if (!user && (path.startsWith("/app") || path.startsWith("/admin"))) {
     const url = request.nextUrl.clone();
