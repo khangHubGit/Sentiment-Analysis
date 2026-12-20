@@ -66,6 +66,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <div>
         <label className="label" htmlFor="password">{t.auth.password}</label>
         <input id="password" name="password" type="password" className="field" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"} />
+        {mode === "login" && <p className="mt-1.5 text-right text-[0.8rem]"><Link className="link" href="/forgot">{t.auth.forgot}</Link></p>}
         {mode === "signup" && <p className="mt-1 text-[0.75rem] text-subtle">{t.auth.passwordHint}</p>}
       </div>
       {msg && <p className={msg.kind === "error" ? "text-[0.86rem] text-neg" : "note-box"} role="status">{msg.text}</p>}
