@@ -43,6 +43,6 @@ cd web && cp .env.example .env.local   # fill in the local Supabase keys
 npm install && npm run dev
 ```
 
-The first account to sign up becomes the admin.
+The first account to sign up becomes the admin. To put it online, follow [DEPLOY.md](DEPLOY.md).
 
 An independent project, not affiliated with Tiki.

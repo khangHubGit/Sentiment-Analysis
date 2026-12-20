@@ -1,0 +1,38 @@
+name: Deploy model service
+
+# Uploads service/ to the Hugging Face Space and sets its SERVICE_KEY secret.
+# Needs repo secrets HF_TOKEN (write), MODEL_SERVICE_KEY and variable HF_SPACE (e.g. user/sentiment-analysis-api).
+on:
+  push:
+    branches: [main]
+    paths: ["service/**"]
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    if: ${{ vars.HF_SPACE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "huggingface_hub>=0.26"
+      - name: Upload and configure the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SERVICE_KEY: ${{ secrets.MODEL_SERVICE_KEY }}
+          SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          space = os.environ["SPACE"]
+          api.create_repo(space, repo_type="space", space_sdk="docker", exist_ok=True, private=False)
+          api.add_space_secret(space, "SERVICE_KEY", os.environ["SERVICE_KEY"])
+          api.upload_folder(folder_path="service", repo_id=space, repo_type="space",
+                            ignore_patterns=[".venv/*", "**/__pycache__/*", ".pytest_cache/*", "tests/*"],
+                            commit_message=f"Deploy {os.environ.get('GITHUB_SHA', '')[:7]}")
+          print("Space:", f"https://huggingface.co/spaces/{space}")
+          PY
